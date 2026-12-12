@@ -24,6 +24,7 @@ export default function Contact() {
   });
   const [errors, setErrors] = useState({});
   const [status, setStatus] = useState(null); // 'success' | 'error' | null
+  const [statusMessage, setStatusMessage] = useState('');
   const [loading, setLoading] = useState(false);
 
   const validate = () => {
@@ -52,44 +53,58 @@ export default function Contact() {
       return;
     }
     setLoading(true);
+    setStatus(null);
+    setStatusMessage('');
 
-    const accessKey = '361d67b5-aec3-46e8-9e03-d6a2a51db223';
+    const accessKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY;
 
-    if (accessKey && accessKey !== 'YOUR_ACCESS_KEY_HERE') {
-      try {
-        const formData = new FormData();
-        formData.append('access_key', accessKey);
-        formData.append('name', form.name);
-        formData.append('email', form.email);
-        formData.append('phone', form.phone);
-        formData.append('company', form.company || 'Not Provided');
-        formData.append('message', form.message);
-        formData.append('subject', 'New Lead from Microlence Website');
-        formData.append('from_name', 'Microlence Website');
-
-        const response = await fetch('https://api.web3forms.com/submit', {
-          method: 'POST',
-          body: formData,
-        });
-        const data = await response.json();
-
-        if (data.success) {
-          setStatus('success');
-          setForm({ name: '', email: '', phone: '', company: '', message: '' });
-        } else {
-          setStatus('error');
-        }
-      } catch (err) {
-        console.error('Submission error:', err);
-        setStatus('error');
-      }
-    } else {
-      await new Promise((r) => setTimeout(r, 1000));
-      setStatus('success');
-      setForm({ name: '', email: '', phone: '', company: '', message: '' });
+    if (!accessKey) {
+      setStatus('error');
+      setStatusMessage('The contact form is not configured. Please email us directly.');
+      setLoading(false);
+      return;
     }
 
-    setLoading(false);
+    try {
+      const formData = new FormData();
+      formData.append('access_key', accessKey);
+      formData.append('name', form.name);
+      formData.append('email', form.email);
+      formData.append('phone', form.phone);
+      formData.append('company', form.company || 'Not Provided');
+      formData.append('message', form.message);
+      formData.append('subject', 'New Lead from Microlence Website');
+      formData.append('from_name', 'Microlence Website');
+      formData.append('replyto', form.email);
+      formData.append('botcheck', '');
+
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        body: formData,
+      });
+      const data = await response.json();
+
+      if (response.ok && data.success) {
+        setStatus('success');
+        setStatusMessage('Message sent successfully. Our team will contact you within 24 hours.');
+        setForm({ name: '', email: '', phone: '', company: '', message: '' });
+      } else {
+        console.error('Web3Forms submission failed:', { status: response.status, data });
+        setStatus('error');
+        setStatusMessage(
+          data?.message
+            ? `Unable to send message: ${data.message}`
+            : 'Unable to send message right now. Please email us directly.',
+        );
+      }
+    } catch (err) {
+      console.error('Submission error:', err);
+      setStatus('error');
+      setStatusMessage('Unable to send message right now. Please email us directly.');
+    } finally {
+      setLoading(false);
+    }
+
     setTimeout(() => setStatus(null), 5000);
   };
 
@@ -194,7 +209,7 @@ export default function Contact() {
                 <div className="flex items-center gap-3 bg-emerald-50 border border-emerald-200 rounded-xl p-4 mb-6">
                   <CheckCircle2 size={20} className="text-emerald-600 flex-shrink-0" />
                   <span className="text-emerald-800 text-sm font-medium">
-                    Message sent successfully. Our team will contact you within 24 hours.
+                    {statusMessage}
                   </span>
                 </div>
               )}
@@ -203,7 +218,7 @@ export default function Contact() {
                 <div className="flex items-center gap-3 bg-red-50 border border-red-200 rounded-xl p-4 mb-6">
                   <AlertCircle size={20} className="text-red-600 flex-shrink-0" />
                   <span className="text-red-800 text-sm font-medium">
-                    Unable to send message right now. Please email us directly at microlencedigitaltechnologies@gmail.com.
+                    {statusMessage || 'Unable to send message right now. Please email us directly at microlencedigitaltechnologies@gmail.com.'}
                   </span>
                 </div>
               )}
