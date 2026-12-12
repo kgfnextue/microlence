@@ -222,7 +222,7 @@ export default function Contact() {
                         type="text"
                         value={form.name}
                         onChange={handleChange}
-                        placeholder="Rajesh Sharma"
+                        placeholder="Full name"
                         className={`${inputClass('name')} !pl-10`}
                       />
                     </div>
@@ -241,7 +241,7 @@ export default function Contact() {
                         type="email"
                         value={form.email}
                         onChange={handleChange}
-                        placeholder="you@company.com"
+                        placeholder="Email address"
                         className={`${inputClass('email')} !pl-10`}
                       />
                     </div>
@@ -260,7 +260,7 @@ export default function Contact() {
                         type="tel"
                         value={form.phone}
                         onChange={handleChange}
-                        placeholder="9876543210"
+                        placeholder="Phone number"
                         className={`${inputClass('phone')} !pl-10`}
                       />
                     </div>
@@ -279,7 +279,7 @@ export default function Contact() {
                         type="text"
                         value={form.company}
                         onChange={handleChange}
-                        placeholder="Your Company Pvt. Ltd."
+                        placeholder="Company name"
                         className="form-input !pl-10"
                       />
                     </div>

@@ -7,8 +7,6 @@ import Products from './components/Products';
 import Features from './components/Features';
 import WhyUs from './components/WhyUs';
 import Technologies from './components/Technologies';
-import Portfolio from './components/Portfolio';
-import Testimonials from './components/Testimonials';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
@@ -64,8 +62,6 @@ export default function App() {
             <Features />
             <WhyUs />
             <Technologies />
-            <Portfolio />
-            <Testimonials />
           </>
         )}
       </main>

@@ -124,7 +124,7 @@ export default function WhyUs() {
             Ready to Modernize Your Operations?
           </h3>
           <p className="text-indigo-100 text-base sm:text-lg mb-8 max-w-xl mx-auto">
-            Join 50+ businesses using Microlence platforms to streamline sales, billing, and distribution.
+            Build a dependable digital workflow for sales, billing, inventory, and distribution.
           </p>
           <div className="flex flex-wrap justify-center gap-4">
             <button
@@ -136,10 +136,10 @@ export default function WhyUs() {
             </button>
             <button
               type="button"
-              onClick={() => navigateToSection('#portfolio')}
+              onClick={() => navigateToSection('#services')}
               className="btn-outline-light text-sm"
             >
-              View Case Studies
+              Explore Solutions
             </button>
           </div>
         </motion.div>

@@ -2,7 +2,7 @@ import { Mail, MapPin, ArrowRight } from 'lucide-react';
 import { navigateToSection, navigateToServicePage } from '../navigation';
 import services from '../servicesData';
 
-const quickLinks = ['Home', 'About', 'Services', 'Products', 'Features', 'Portfolio', 'Contact'];
+const quickLinks = ['Home', 'About', 'Services', 'Products', 'Features', 'Contact'];
 
 const products = [
   'FMCG DMS Platform',
@@ -133,7 +133,7 @@ export default function Footer() {
               ))}
             </ul>
             <div className="rounded-xl bg-slate-900 border border-slate-800 p-4">
-              <div className="text-xs font-semibold text-white mb-1">Enterprise Support</div>
+              <div className="text-xs font-semibold text-white mb-1">Implementation Support</div>
               <div className="text-xs text-slate-400">
                 24/7 SLA monitoring and dedicated onboarding for all active deployments.
               </div>

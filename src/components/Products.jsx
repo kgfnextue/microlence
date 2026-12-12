@@ -30,11 +30,6 @@ const products = [
       'Live Stock Alerts',
       'Multi-Warehouse Support',
     ],
-    stats: [
-      { label: 'Orders/Day', val: '500+' },
-      { label: 'Uptime SLA', val: '99.9%' },
-      { label: 'Active Users', val: '1,000+' },
-    ],
   },
   {
     id: 2,
@@ -50,11 +45,6 @@ const products = [
       'Route Optimization',
       'Offline Sync Support',
       'Automated Alerts',
-    ],
-    stats: [
-      { label: 'Deliveries', val: '2,000+' },
-      { label: 'App Rating', val: '4.8 / 5' },
-      { label: 'Cities Active', val: '15+' },
     ],
   },
   {
@@ -72,11 +62,6 @@ const products = [
       'Digital Gift Vouchers',
       'Executive Analytics',
     ],
-    stats: [
-      { label: 'Dealers', val: '200+' },
-      { label: 'Points Issued', val: '1M+' },
-      { label: 'Redemptions', val: '50K+' },
-    ],
   },
   {
     id: 4,
@@ -93,11 +78,6 @@ const products = [
       'Digital Notice Board',
       'Helpdesk & Complaints',
     ],
-    stats: [
-      { label: 'Societies', val: '30+' },
-      { label: 'Residents', val: '5,000+' },
-      { label: 'Tickets Resolved', val: '10K+' },
-    ],
   },
   {
     id: 5,
@@ -113,11 +93,6 @@ const products = [
       'Diet & Workout Plans',
       'Equipment Inventory',
       'Revenue Analytics',
-    ],
-    stats: [
-      { label: 'Members', val: '3,000+' },
-      { label: 'Gyms Live', val: '20+' },
-      { label: 'Renewal Rate', val: '92%' },
     ],
   },
 ];
@@ -203,21 +178,6 @@ export default function Products() {
                   ))}
                 </div>
 
-                {/* Product Metrics */}
-                <div className="grid grid-cols-3 gap-3.5 mb-8">
-                  {product.stats.map((s) => (
-                    <div
-                      key={s.label}
-                      className="text-center p-3.5 rounded-xl bg-slate-50 border border-slate-100"
-                    >
-                      <div className="text-lg sm:text-xl font-extrabold font-heading gradient-text">
-                        {s.val}
-                      </div>
-                      <div className="text-xs text-slate-500 mt-0.5">{s.label}</div>
-                    </div>
-                  ))}
-                </div>
-
                 <button
                   type="button"
                   onClick={() => navigateToSection('#contact')}
@@ -238,12 +198,12 @@ export default function Products() {
                         <span className="w-2.5 h-2.5 rounded-full bg-white/40" />
                       </div>
                       <span className="text-[11px] font-medium text-white/90 bg-white/15 px-2.5 py-0.5 rounded-full">
-                        Production Ready
+                        Product Workspace
                       </span>
                     </div>
 
                     <div className="space-y-3 mb-5">
-                      {product.features.slice(0, 4).map((feat, idx) => (
+                      {product.features.slice(0, 4).map((feat) => (
                         <div
                           key={feat}
                           className="flex items-center justify-between bg-white/10 rounded-lg px-3.5 py-2.5 border border-white/10"
@@ -252,7 +212,7 @@ export default function Products() {
                             {feat}
                           </span>
                           <span className="text-[11px] font-semibold text-emerald-300 flex-shrink-0">
-                            Active #{idx + 1}
+                            Included
                           </span>
                         </div>
                       ))}
@@ -260,11 +220,11 @@ export default function Products() {
 
                     <div className="bg-white/10 rounded-xl p-3.5 border border-white/10">
                       <div className="flex items-center justify-between text-[11px] text-white/80 mb-2">
-                        <span>Operational Efficiency</span>
-                        <span className="font-semibold text-white">98.4%</span>
+                        <span>Workflow Coverage</span>
+                        <span className="font-semibold text-white">End-to-end</span>
                       </div>
                       <div className="w-full h-2 bg-white/15 rounded-full overflow-hidden">
-                        <div className="h-full w-[92%] bg-white rounded-full" />
+                        <div className="h-full w-full bg-white rounded-full" />
                       </div>
                     </div>
                   </div>

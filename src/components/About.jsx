@@ -54,6 +54,20 @@ const teamMembers = [
     initials: 'DV',
     gradient: 'from-slate-600 to-slate-800',
   },
+  {
+    name: 'Abhishek Thakur',
+    degree: '',
+    role: 'Backend Developer',
+    initials: 'AT',
+    gradient: 'from-cyan-600 to-blue-700',
+  },
+  {
+    name: 'Tanish Patel',
+    degree: '',
+    role: 'UI Designer',
+    initials: 'TP',
+    gradient: 'from-pink-500 to-rose-600',
+  },
 ];
 
 export default function About() {
@@ -86,10 +100,10 @@ export default function About() {
 
               <div className="grid grid-cols-2 gap-4 mb-6">
                 {[
-                  { label: 'Founded', val: '2019' },
-                  { label: 'SaaS Products', val: '10+' },
-                  { label: 'Clients Served', val: '50+' },
-                  { label: 'Core Verticals', val: 'FMCG & Auto' },
+                  { label: 'Primary Verticals', val: 'FMCG & Auto' },
+                  { label: 'Core Platforms', val: 'DMS & SFA' },
+                  { label: 'Delivery Model', val: 'Custom SaaS' },
+                  { label: 'Business Base', val: 'Indore, India' },
                 ].map((item) => (
                   <div
                     key={item.label}
@@ -210,9 +224,11 @@ export default function About() {
                       <h4 className="text-base font-bold font-heading text-slate-900 truncate">
                         {m.name}
                       </h4>
-                      <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">
-                        {m.degree}
-                      </span>
+                      {m.degree && (
+                        <span className="text-[11px] font-semibold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 border border-slate-200">
+                          {m.degree}
+                        </span>
+                      )}
                     </div>
                     <p
                       className={`text-xs mt-1.5 font-medium leading-relaxed ${m.highlight ? 'text-primary font-semibold' : 'text-slate-500'
